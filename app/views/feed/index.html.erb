@@ -1,0 +1,103 @@
+<% content_for :title, "Лента сокомандников" %>
+
+<section class="grid gap-6 lg:grid-cols-[280px_1fr]">
+  <aside class="space-y-4">
+    <div class="card">
+      <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-400">Фильтры</h2>
+
+      <%= form_with url: feed_index_path, method: :get, local: true, class: "space-y-3" do |f| %>
+        <div>
+          <label class="label">Игра</label>
+          <%= select_tag :game_id,
+                options_from_collection_for_select(@games, :id, :name, @filters[:game_id]),
+                include_blank: "Все игры", class: "input" %>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="label">Роль</label>
+            <%= select_tag :role, options_for_select([
+                  ["—", ""],
+                  ["Поддержка", "support"],
+                  ["Урон", "dps"],
+                  ["Танк", "tank"],
+                  ["Гибкий", "fill"],
+                  ["Любая", "any"]
+                ], @filters[:role]), class: "input" %>
+          </div>
+          <div>
+            <label class="label">Ранг</label>
+            <%= select_tag :rank, options_for_select(
+                  [["—", ""]] + GameProfile::RANKS.map { |r| [r.capitalize, r] }, @filters[:rank]), class: "input" %>
+          </div>
+        </div>
+
+        <div>
+          <label class="label">Стиль игры</label>
+          <%= select_tag :playstyle, options_for_select([
+                ["—", ""],
+                ["Казуально", "casual"],
+                ["Соревновательно", "competitive"],
+                ["Хардкор", "hardcore"],
+                ["Ролевая игра", "role_play"]
+              ], @filters[:playstyle]), class: "input" %>
+        </div>
+
+        <div>
+          <label class="label">Язык</label>
+          <%= select_tag :language, options_for_select([["—", ""]] + Profile::LANGUAGES.map { |l| [l, l] }, @filters[:language]), class: "input" %>
+        </div>
+
+        <div>
+          <label class="label">Страна</label>
+          <%= text_field_tag :country, @filters[:country], class: "input", placeholder: "Любая" %>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="label">Возраст от</label>
+            <%= number_field_tag :age_min, @filters[:age_min], min: 10, max: 99, class: "input" %>
+          </div>
+          <div>
+            <label class="label">до</label>
+            <%= number_field_tag :age_max, @filters[:age_max], min: 10, max: 99, class: "input" %>
+          </div>
+        </div>
+
+        <div>
+          <label class="label">Голосовой чат</label>
+          <%= select_tag :voice_chat, options_for_select([["Любые", ""], ["Только с голосом", "true"], ["Без голоса", "false"]], @filters[:voice_chat]), class: "input" %>
+        </div>
+
+        <div class="flex gap-2">
+          <%= submit_tag "Применить", class: "btn-primary w-full" %>
+          <%= link_to "Сброс", feed_index_path, class: "btn-ghost" %>
+        </div>
+      <% end %>
+    </div>
+  </aside>
+
+  <div>
+    <header class="mb-4 flex items-end justify-between">
+      <div>
+        <h1 class="text-2xl font-bold">Лента</h1>
+        <p class="text-sm text-slate-400">Подобрано <%= @profiles.size %> игроков с похожими интересами.</p>
+      </div>
+      <%= link_to "Мои матчи →", matches_path, class: "btn-ghost" %>
+    </header>
+
+    <% if @profiles.any? %>
+      <div class="grid gap-4 md:grid-cols-2">
+        <% @profiles.each do |result| %>
+          <%= render "feed/card", result: result %>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="card text-center">
+        <p class="text-lg font-semibold">Пока никого не нашлось 😢</p>
+        <p class="mt-2 text-sm text-slate-400">Попробуйте изменить фильтры или добавить больше игр в свою анкету.</p>
+        <%= link_to "Редактировать анкету", edit_profile_path, class: "btn-secondary mt-4 inline-flex" %>
+      </div>
+    <% end %>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+<% content_for :title, "Моя анкета" %>
+
+<section class="mx-auto max-w-3xl py-6">
+  <div class="card">
+    <div class="flex items-start gap-4">
+      <div class="grid h-20 w-20 place-items-center rounded-2xl text-2xl font-bold text-white shadow-lg" style="background:<%= @profile.avatar_color %>">
+        <%= @profile.initials %>
+      </div>
+
+      <div class="flex-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-2xl font-bold"><%= @profile.nickname %></h1>
+          <% if @profile.age %><span class="chip"><%= @profile.age %> лет</span><% end %>
+          <% if @profile.gender %><span class="chip"><%= gender_label(@profile.gender) %></span><% end %>
+          <% if @profile.country.present? %><span class="chip">📍 <%= @profile.country %></span><% end %>
+          <% if @profile.language.present? %><span class="chip">🗣 <%= @profile.language %></span><% end %>
+          <% if @profile.playstyle.present? %><span class="chip">🎯 <%= playstyle_label(@profile.playstyle) %></span><% end %>
+          <% if @profile.voice_chat? %><span class="chip border-emerald-500/40 bg-emerald-500/10 text-emerald-200">🎙 Голос</span><% end %>
+        </div>
+
+        <% if @profile.bio.present? %>
+          <p class="mt-3 whitespace-pre-line text-sm text-slate-300"><%= @profile.bio %></p>
+        <% end %>
+      </div>
+
+      <%= link_to "Редактировать", edit_profile_path, class: "btn-secondary" %>
+    </div>
+  </div>
+
+  <div class="card mt-6">
+    <h2 class="mb-3 text-lg font-semibold">Игры</h2>
+
+    <% if @profile.game_profiles.any? %>
+      <ul class="space-y-2">
+        <% @profile.game_profiles.includes(:game).each do |gp| %>
+          <li class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900/50 p-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl"><%= gp.game.emoji.presence || "🎮" %></span>
+              <span class="font-semibold"><%= gp.game.name %></span>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="chip">Роль: <%= role_label(gp.role) %></span>
+              <span class="chip">Ранг: <%= rank_label(gp.rank) %></span>
+              <% if gp.hours_per_week %><span class="chip">⏱ <%= gp.hours_per_week %> ч/нед</span><% end %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="text-sm text-slate-400">Игры пока не добавлены. <%= link_to "Добавить", edit_profile_path, class: "text-indigo-300 hover:underline" %></p>
+    <% end %>
+  </div>
+</section>

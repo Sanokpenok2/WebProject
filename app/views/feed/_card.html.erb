@@ -1,0 +1,63 @@
+<article class="card flex flex-col gap-4">
+  <header class="flex items-start gap-3">
+    <div class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-lg font-bold text-white shadow-lg" style="background:<%= result.avatar_color %>">
+      <%= result.profile.initials %>
+    </div>
+    <div class="min-w-0 flex-1">
+      <div class="flex flex-wrap items-baseline gap-2">
+        <h3 class="truncate text-lg font-semibold"><%= result.nickname %></h3>
+        <% if result.age %><span class="text-xs text-slate-400"><%= result.age %> лет</span><% end %>
+      </div>
+      <div class="mt-1 flex flex-wrap gap-1.5">
+        <% if result.country.present? %><span class="chip">📍 <%= result.country %></span><% end %>
+        <% if result.language.present? %><span class="chip">🗣 <%= result.language %></span><% end %>
+        <% if result.playstyle.present? %><span class="chip">🎯 <%= playstyle_label(result.playstyle) %></span><% end %>
+        <% if result.voice_chat %><span class="chip border-emerald-500/40 bg-emerald-500/10 text-emerald-200">🎙</span><% end %>
+      </div>
+    </div>
+    <span class="rounded-full bg-indigo-500/15 px-2 py-1 text-xs font-semibold text-indigo-200">★ <%= result.score %></span>
+  </header>
+
+  <% if result.bio.present? %>
+    <p class="line-clamp-3 text-sm text-slate-300"><%= result.bio %></p>
+  <% end %>
+
+  <% if result.common_games.any? %>
+    <div>
+      <p class="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-400">Общие игры</p>
+      <ul class="flex flex-wrap gap-1.5">
+        <% result.common_games.each do |gp| %>
+          <li class="chip border-indigo-500/30 bg-indigo-500/10 text-indigo-200">
+            <span><%= gp.game.emoji.presence || "🎮" %></span>
+            <span><%= gp.game.name %></span>
+            <% if gp.rank.present? %><span class="text-slate-400">· <%= gp.rank.capitalize %></span><% end %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  <% elsif result.game_profiles.any? %>
+    <div>
+      <p class="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-400">Играет в</p>
+      <ul class="flex flex-wrap gap-1.5">
+        <% result.game_profiles.first(4).each do |gp| %>
+          <li class="chip"><span><%= gp.game.emoji.presence || "🎮" %></span><span><%= gp.game.name %></span></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <% if result.reasons.any? %>
+    <ul class="space-y-1 text-xs text-slate-400">
+      <% result.reasons.each do |reason| %>
+        <li>✓ <%= reason %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <footer class="mt-auto flex items-center justify-between border-t border-slate-800 pt-3">
+    <span class="text-xs text-slate-500">ID #<%= result.profile.id %></span>
+    <%= button_to like_user_path(result.user), method: :post, class: "btn-primary" do %>
+      <span>❤</span><span>Лайк</span>
+    <% end %>
+  </footer>
+</article>

@@ -1,0 +1,41 @@
+<div class="rounded-xl border border-slate-800 bg-slate-900/50 p-4" data-nested-fields-target="row">
+  <%= gp.hidden_field :_destroy, data: { nested_fields_target: "destroyFlag" } %>
+
+  <div class="grid gap-3 md:grid-cols-4">
+    <div class="md:col-span-2">
+      <%= gp.label :game_id, "Игра", class: "label" %>
+      <%= gp.collection_select :game_id, Game.ordered, :id, :name,
+            { include_blank: "Выберите игру" }, class: "input" %>
+    </div>
+
+    <div>
+      <%= gp.label :role, "Роль", class: "label" %>
+      <%= gp.select :role, options_for_select([
+            ["—", ""],
+            ["Поддержка", "support"],
+            ["Урон", "dps"],
+            ["Танк", "tank"],
+            ["Гибкий", "fill"],
+            ["Любая", "any"]
+          ], gp.object&.role), {}, class: "input" %>
+    </div>
+
+    <div>
+      <%= gp.label :rank, "Ранг", class: "label" %>
+      <%= gp.select :rank, options_for_select(
+            [["—", ""]] + GameProfile::RANKS.map { |r| [r.capitalize, r] },
+            gp.object&.rank), {}, class: "input" %>
+    </div>
+
+    <div>
+      <%= gp.label :hours_per_week, "Часов в неделю", class: "label" %>
+      <%= gp.number_field :hours_per_week, min: 0, max: 168, class: "input", placeholder: "10" %>
+    </div>
+  </div>
+
+  <div class="mt-3 text-right">
+    <button type="button" data-action="nested-fields#remove" class="text-xs font-medium text-rose-300 hover:text-rose-200">
+      Удалить игру
+    </button>
+  </div>
+</div>

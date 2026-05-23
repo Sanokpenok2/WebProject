@@ -1,0 +1,64 @@
+<% content_for :title, "Мои матчи" %>
+
+<section class="space-y-8">
+  <header>
+    <h1 class="text-2xl font-bold">Матчи</h1>
+    <p class="text-sm text-slate-400">Здесь собраны взаимные лайки и входящие предложения дружбы.</p>
+  </header>
+
+  <% if @pending_likes.any? %>
+    <div>
+      <h2 class="mb-3 text-lg font-semibold">❤ Вас лайкнули</h2>
+      <div class="grid gap-3 md:grid-cols-2">
+        <% @pending_likes.each do |like| %>
+          <% target = like.from_user %>
+          <% profile = target.profile %>
+          <article class="card flex items-center gap-3">
+            <div class="grid h-12 w-12 place-items-center rounded-2xl text-base font-bold text-white" style="background:<%= profile&.avatar_color || '#6366f1' %>">
+              <%= profile&.initials || target.email[0].upcase %>
+            </div>
+            <div class="flex-1">
+              <p class="font-semibold"><%= target.display_name %></p>
+              <p class="text-xs text-slate-400">Лайкнул(а) <%= time_ago_in_words(like.created_at) %> назад</p>
+              <% if profile&.game_profiles&.any? %>
+                <ul class="mt-1 flex flex-wrap gap-1">
+                  <% profile.game_profiles.first(3).each do |gp| %>
+                    <li class="chip text-xs"><%= gp.game.emoji.presence || "🎮" %> <%= gp.game.name %></li>
+                  <% end %>
+                </ul>
+              <% end %>
+            </div>
+            <%= button_to "❤ В ответ", like_user_path(target), method: :post, class: "btn-primary" %>
+          </article>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <div>
+    <h2 class="mb-3 text-lg font-semibold">💬 Взаимные лайки</h2>
+    <% if @matches.any? %>
+      <div class="grid gap-3 md:grid-cols-2">
+        <% @matches.each do |match| %>
+          <% other = match.other_user(current_user) %>
+          <% profile = other.profile %>
+          <% chat = match.chat_room || match.ensure_chat_room! %>
+          <article class="card flex items-center gap-3">
+            <div class="grid h-12 w-12 place-items-center rounded-2xl text-base font-bold text-white" style="background:<%= profile&.avatar_color || '#6366f1' %>">
+              <%= profile&.initials || other.email[0].upcase %>
+            </div>
+            <div class="flex-1">
+              <p class="font-semibold"><%= other.display_name %></p>
+              <p class="text-xs text-slate-400">Матч <%= time_ago_in_words(match.created_at) %> назад</p>
+            </div>
+            <%= link_to "Открыть чат", chat_room_path(chat), class: "btn-secondary" %>
+          </article>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="card text-center text-slate-400">
+        Пока матчей нет. Ставьте лайки в <%= link_to "ленте", feed_index_path, class: "text-indigo-300 hover:underline" %>!
+      </div>
+    <% end %>
+  </div>
+</section>

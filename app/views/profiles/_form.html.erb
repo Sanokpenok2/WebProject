@@ -1,0 +1,101 @@
+<%= form_with model: @profile, url: profile_path, local: true, html: { class: "space-y-6", data: { controller: "nested-fields" } } do |f| %>
+  <% if @profile.errors.any? %>
+    <div class="rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-sm text-rose-200">
+      <p class="font-semibold">Не удалось сохранить анкету:</p>
+      <ul class="ml-4 list-disc">
+        <% @profile.errors.full_messages.each do |msg| %><li><%= msg %></li><% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="card space-y-4">
+    <h2 class="text-lg font-semibold">Основное</h2>
+
+    <div class="grid gap-4 md:grid-cols-2">
+      <div>
+        <%= f.label :nickname, "Никнейм", class: "label" %>
+        <%= f.text_field :nickname, required: true, class: "input", placeholder: "Например, ShadowFox" %>
+      </div>
+
+      <div>
+        <%= f.label :age, "Возраст", class: "label" %>
+        <%= f.number_field :age, min: 10, max: 99, class: "input", placeholder: "18" %>
+      </div>
+
+      <div>
+        <%= f.label :gender, "Пол", class: "label" %>
+        <%= f.select :gender, options_for_select([["Не указан", ""], ["Мужской", "male"], ["Женский", "female"], ["Другое", "other"]], @profile.gender), {}, class: "input" %>
+      </div>
+
+      <div>
+        <%= f.label :country, "Страна", class: "label" %>
+        <%= f.text_field :country, class: "input", placeholder: "Россия" %>
+      </div>
+
+      <div>
+        <%= f.label :language, "Язык общения", class: "label" %>
+        <%= f.select :language, options_for_select([["Не указан", ""]] + Profile::LANGUAGES.map { |l| [l, l] }, @profile.language), {}, class: "input" %>
+      </div>
+
+      <div>
+        <%= f.label :playstyle, "Стиль игры", class: "label" %>
+        <%= f.select :playstyle, options_for_select([
+              ["Не указан", ""],
+              ["Казуально", "casual"],
+              ["Соревновательно", "competitive"],
+              ["Хардкор", "hardcore"],
+              ["Ролевая игра", "role_play"]
+            ], @profile.playstyle), {}, class: "input" %>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 text-sm text-slate-200">
+      <%= f.check_box :voice_chat, class: "h-4 w-4 rounded border-slate-700 bg-slate-900 text-indigo-500 focus:ring-indigo-500" %>
+      <%= f.label :voice_chat, "Готов(а) к голосовому чату" %>
+    </div>
+
+    <div>
+      <%= f.label :bio, "О себе", class: "label" %>
+      <%= f.text_area :bio, rows: 3, class: "input", placeholder: "Расскажи о себе и о том, кого ищешь..." %>
+    </div>
+
+    <div>
+      <span class="label">Цвет аватара</span>
+      <div class="flex flex-wrap gap-2">
+        <% Profile::AVATAR_COLORS.each do |color| %>
+          <label class="cursor-pointer">
+            <%= f.radio_button :avatar_color, color, class: "peer sr-only" %>
+            <span class="block h-9 w-9 rounded-full border-2 border-slate-800 peer-checked:border-white peer-checked:ring-2 peer-checked:ring-white" style="background:<%= color %>"></span>
+          </label>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="card space-y-4">
+    <div class="flex items-center justify-between">
+      <div>
+        <h2 class="text-lg font-semibold">Игры</h2>
+        <p class="text-sm text-slate-400">Добавьте игры, в которые играете, чтобы алгоритм нашёл похожих игроков.</p>
+      </div>
+      <button type="button" data-action="nested-fields#add" class="btn-secondary">+ Добавить игру</button>
+    </div>
+
+    <template data-nested-fields-target="template">
+      <%= f.fields_for :game_profiles, GameProfile.new, child_index: "NEW_RECORD" do |gp| %>
+        <%= render "profiles/game_profile_fields", gp: gp %>
+      <% end %>
+    </template>
+
+    <div data-nested-fields-target="container" class="space-y-3">
+      <%= f.fields_for :game_profiles do |gp| %>
+        <%= render "profiles/game_profile_fields", gp: gp %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-between">
+    <%= link_to "Назад", (@profile.persisted? ? profile_path : root_path), class: "btn-ghost" %>
+    <%= f.submit (@profile.persisted? ? "Сохранить изменения" : "Создать анкету"), class: "btn-primary" %>
+  </div>
+<% end %>

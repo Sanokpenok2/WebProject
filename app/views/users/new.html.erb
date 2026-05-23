@@ -1,0 +1,40 @@
+<% content_for :title, "Регистрация" %>
+
+<section class="mx-auto max-w-md py-10">
+  <div class="card">
+    <h1 class="mb-1 text-2xl font-bold">Создать аккаунт</h1>
+    <p class="mb-6 text-sm text-slate-400">Зарегистрируйся, чтобы найти сокомандников.</p>
+
+    <%= form_with model: @user, url: signup_path, local: true, class: "space-y-4" do |f| %>
+      <% if @user.errors.any? %>
+        <div class="rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-sm text-rose-200">
+          <p class="font-semibold">Не удалось создать аккаунт:</p>
+          <ul class="ml-4 list-disc">
+            <% @user.errors.full_messages.each do |msg| %><li><%= msg %></li><% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div>
+        <%= f.label :email, "Email", class: "label" %>
+        <%= f.email_field :email, required: true, autocomplete: "email", class: "input", placeholder: "you@example.com" %>
+      </div>
+
+      <div>
+        <%= f.label :password, "Пароль", class: "label" %>
+        <%= f.password_field :password, required: true, autocomplete: "new-password", class: "input", placeholder: "Минимум 6 символов" %>
+      </div>
+
+      <div>
+        <%= f.label :password_confirmation, "Повторите пароль", class: "label" %>
+        <%= f.password_field :password_confirmation, required: true, autocomplete: "new-password", class: "input" %>
+      </div>
+
+      <%= f.submit "Зарегистрироваться", class: "btn-primary w-full" %>
+    <% end %>
+
+    <p class="mt-6 text-center text-sm text-slate-400">
+      Уже есть аккаунт? <%= link_to "Войти", login_path, class: "text-indigo-300 hover:underline" %>
+    </p>
+  </div>
+</section>

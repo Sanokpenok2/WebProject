@@ -1,0 +1,27 @@
+<% content_for :title, "Teammates — найди свою команду" %>
+
+<section class="grid gap-10 py-10 md:grid-cols-2 md:items-center">
+  <div class="space-y-6">
+    <span class="chip border-indigo-500/30 bg-indigo-500/10 text-indigo-200">Поиск напарников для онлайн-игр</span>
+    <h1 class="text-4xl font-bold leading-tight md:text-5xl">
+      Найди <span class="bg-gradient-to-r from-indigo-400 to-fuchsia-400 bg-clip-text text-transparent">идеальную команду</span><br>
+      для любимых игр
+    </h1>
+    <p class="max-w-xl text-base text-slate-300">
+      Регистрируйся, заполняй анкету и листай ленту игроков с похожими интересами.
+      Понравился кто-то — поставь лайк. Взаимный лайк открывает чат для общения.
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <%= link_to "Создать аккаунт", signup_path, class: "btn-primary" %>
+      <%= link_to "Войти", login_path, class: "btn-secondary" %>
+    </div>
+  </div>
+
+  <div class="card">
+    <ul class="space-y-4 text-sm text-slate-200">
+      <li class="flex items-start gap-3"><span class="grid h-9 w-9 place-items-center rounded-xl bg-indigo-500/20 text-indigo-300">1</span><span>Зарегистрируйся и заполни анкету: игры, ранги, роли, стиль игры.</span></li>
+      <li class="flex items-start gap-3"><span class="grid h-9 w-9 place-items-center rounded-xl bg-fuchsia-500/20 text-fuchsia-300">2</span><span>Смотри ленту игроков. Алгоритм подбирает похожих по играм и характеристикам.</span></li>
+      <li class="flex items-start gap-3"><span class="grid h-9 w-9 place-items-center rounded-xl bg-rose-500/20 text-rose-300">3</span><span>Ставь лайки. Если он(а) лайкнет в ответ — откроется чат для общения.</span></li>
+    </ul>
+  </div>
+</section>
