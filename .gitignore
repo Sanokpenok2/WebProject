@@ -7,8 +7,9 @@
 # Ignore bundler config.
 /.bundle
 
-# Ignore all environment files.
+# Ignore all environment files (но .env.example оставляем как шаблон).
 /.env*
+!/.env.example
 
 # Ignore all logfiles and tempfiles.
 /log/*
@@ -29,6 +30,9 @@
 !/tmp/storage/.keep
 
 /public/assets
+
+# Локальные переменные окружения для docker compose.
+/.env
 
 # Ignore key files for decrypting credentials and more.
 /config/*.key

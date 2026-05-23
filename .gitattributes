@@ -7,3 +7,11 @@ db/schema.rb linguist-generated
 vendor/* linguist-vendored
 config/credentials/*.yml.enc diff=rails_credentials
 config/credentials.yml.enc diff=rails_credentials
+
+# Шелл-скрипты должны иметь LF-переводы строк, иначе они не запустятся в Linux-контейнерах.
+*.sh text eol=lf
+bin/* text eol=lf
+bin/docker-entrypoint text eol=lf
+bin/docker-entrypoint-dev text eol=lf
+Dockerfile text eol=lf
+Dockerfile.* text eol=lf
